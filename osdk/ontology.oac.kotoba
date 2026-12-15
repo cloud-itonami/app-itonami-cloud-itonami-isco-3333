@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3333
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.placementopsisco3333.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3333")
+  (:iri-base "https://itonami.cloud/ns/placement-ops-isco-3333#")
+
+  (class :placement-ops-isco-3333/CandidateRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:placement-ops-isco-3333/DomainGovernedArtifact])
+    (:primary-key :placement-ops-isco-3333/entityId)
+    (:required [:placement-ops-isco-3333/entityId :placement-ops-isco-3333/shimei :placement-ops-isco-3333/intakeTimestamp :placement-ops-isco-3333/preferredSector :placement-ops-isco-3333/readinessScore :placement-ops-isco-3333/consentGranted])
+    (:invariant "The actor must never directly hire, reject, or screen any person; all placement authority is delegated to the governor-gated decision path.")
+    (:meaning "State-graph orchestrator managing the intake → advise → govern → decide → commit pipeline with escalation branching."))
+
+  (class :placement-ops-isco-3333/EmployerRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:placement-ops-isco-3333/DomainGovernedArtifact])
+    (:primary-key :placement-ops-isco-3333/entityId)
+    (:required [:placement-ops-isco-3333/entityId :placement-ops-isco-3333/shimei :placement-ops-isco-3333/iscoCode :placement-ops-isco-3333/registrationTimestamp :placement-ops-isco-3333/activePositionCount :placement-ops-isco-3333/verified])
+    (:invariant "Advisor output is advisory only; no proposal becomes binding without governor approval.")
+    (:meaning "Computational advisor that generates match proposals based on candidate readiness and employer position requirements."))
+
+  (class :placement-ops-isco-3333/MatchProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:placement-ops-isco-3333/DomainGovernedArtifact])
+    (:primary-key :placement-ops-isco-3333/entityId)
+    (:required [:placement-ops-isco-3333/entityId :placement-ops-isco-3333/proposedAt :placement-ops-isco-3333/confidenceScore :placement-ops-isco-3333/governorVerdict :placement-ops-isco-3333/rationale :placement-ops-isco-3333/isCommitted])
+    (:invariant "The governor operates independently of the actor; it cannot be bypassed, and every committed decision must carry a governor verdict.")
+    (:meaning "Independent governance layer that enforces structural, ethical, and operational policies before any decision is committed."))
+
+  (class :placement-ops-isco-3333/PlacementDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:placement-ops-isco-3333/DomainGovernedArtifact])
+    (:primary-key :placement-ops-isco-3333/entityId)
+    (:required [:placement-ops-isco-3333/entityId :placement-ops-isco-3333/decidedAt :placement-ops-isco-3333/outcome :placement-ops-isco-3333/approverId :placement-ops-isco-3333/auditHash :placement-ops-isco-3333/requiresApproval])
+    (:invariant "Ledger entries are append-only and cryptographically hashed; no entry may be modified or deleted after commitment.")
+    (:meaning "Immutable append-only ledger recording all state transitions and governance events for traceability."))
+
+  (class :placement-ops-isco-3333/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:placement-ops-isco-3333/DomainGovernedArtifact])
+    (:primary-key :placement-ops-isco-3333/entityId)
+    (:required [:placement-ops-isco-3333/entityId :placement-ops-isco-3333/policyName :placement-ops-isco-3333/constraintType :placement-ops-isco-3333/isActive :placement-ops-isco-3333/lastModified :placement-ops-isco-3333/enforcementLevel])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A policy rule enforced by the PlacementOpsGovernor to gate actor decisions and ensure structural non-hiring constraints."))
+
+  (class :placement-ops-isco-3333/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:placement-ops-isco-3333/DomainGovernedArtifact])
+    (:primary-key :placement-ops-isco-3333/entityId)
+    (:required [:placement-ops-isco-3333/entityId :placement-ops-isco-3333/eventTimestamp :placement-ops-isco-3333/eventType :placement-ops-isco-3333/actorId :placement-ops-isco-3333/payloadHash :placement-ops-isco-3333/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable record in the audit ledger capturing state transitions, decisions, and governance events."))
+
+  (relation :placement-ops-isco-3333/candidateMatchProposals
+    (:from :placement-ops-isco-3333/CandidateRecord)
+    (:to :placement-ops-isco-3333/MatchProposal)
+    (:foreign-key :placement-ops-isco-3333/entityId))
+
+  (relation :placement-ops-isco-3333/employerMatchProposals
+    (:from :placement-ops-isco-3333/EmployerRecord)
+    (:to :placement-ops-isco-3333/MatchProposal)
+    (:foreign-key :placement-ops-isco-3333/entityId))
+
+  (relation :placement-ops-isco-3333/matchProposalDecisions
+    (:from :placement-ops-isco-3333/MatchProposal)
+    (:to :placement-ops-isco-3333/PlacementDecision)
+    (:foreign-key :placement-ops-isco-3333/entityId))
+
+  (relation :placement-ops-isco-3333/governorPolicyEnforcesDecisions
+    (:from :placement-ops-isco-3333/GovernorPolicy)
+    (:to :placement-ops-isco-3333/PlacementDecision)
+    (:foreign-key :placement-ops-isco-3333/entityId))
+
+  (relation :placement-ops-isco-3333/auditLedgerEntriesForDecisions
+    (:from :placement-ops-isco-3333/PlacementDecision)
+    (:to :placement-ops-isco-3333/AuditLedgerEntry)
+    (:foreign-key :placement-ops-isco-3333/entityId))
+
+  (action :placement-ops-isco-3333/intake-candidate-record
+    (:target :placement-ops-isco-3333/CandidateRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new candidate coordination record from intake data, triggering the advisor pipeline."))
+
+  (action :placement-ops-isco-3333/register-employer-record
+    (:target :placement-ops-isco-3333/EmployerRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new employer organization with open positions for placement coordination."))
+
+  (action :placement-ops-isco-3333/generate-match-proposal
+    (:target :placement-ops-isco-3333/MatchProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invoke the Placement Advisor to produce a match proposal between a candidate and employer position."))
+
+  (action :placement-ops-isco-3333/governor-review-decision
+    (:target :placement-ops-isco-3333/PlacementDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a match proposal decision to the PlacementOpsGovernor for policy-gated approval or escalation."))
+
+  (action :placement-ops-isco-3333/commit-audit-ledger-entry
+    (:target :placement-ops-isco-3333/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seal an event into the immutable audit ledger after governor approval or escalation resolution."))
+
+)
