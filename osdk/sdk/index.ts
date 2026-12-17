@@ -1,22 +1,16 @@
-export {
-  commitAuditLedgerEntry,
-  generateMatchProposal,
-  governorReviewDecision,
-  intakeCandidateRecord,
-  registerEmployerRecord,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  CandidateRecord,
-  EmployerRecord,
-  GovernorPolicy,
-  MatchProposal,
-  PlacementDecision,
+  RepositoryAnchor,
+  Isco3333ConceptNode,
+  Isco3333CrosswalkEdge,
+  Isco3333Receipt,
+  Isco3333SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

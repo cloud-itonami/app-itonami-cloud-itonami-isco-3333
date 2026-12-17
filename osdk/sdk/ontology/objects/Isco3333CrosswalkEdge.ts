@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MatchProposal } from './MatchProposal.js';
+import type { Isco3333ConceptNode } from './Isco3333ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CandidateRecord {
+export namespace Isco3333CrosswalkEdge {
   export type PropertyKeys =
-    | 'consentGranted'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'preferredSector'
-    | 'readinessScore'
-    | 'shimei'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly matchProposals: MatchProposal.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3333ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentGranted'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentGranted: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace CandidateRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace CandidateRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PreferredSector'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly preferredSector: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReadinessScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly readinessScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Shimei'
+     *   display name: 'TargetConceptCode'
      */
-    readonly shimei: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace CandidateRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CandidateRecord, CandidateRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3333CrosswalkEdge, Isco3333CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CandidateRecord.Props = keyof CandidateRecord.Props,
-  > = $Osdk.Instance<CandidateRecord, OPTIONS, K>;
+    K extends keyof Isco3333CrosswalkEdge.Props = keyof Isco3333CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3333CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CandidateRecord.Props = keyof CandidateRecord.Props,
+    K extends keyof Isco3333CrosswalkEdge.Props = keyof Isco3333CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CandidateRecord extends $ObjectTypeDefinition {
+export interface Isco3333CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CandidateRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3333CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CandidateRecord.ObjectSet;
-    props: CandidateRecord.Props;
-    linksType: CandidateRecord.Links;
-    strictProps: CandidateRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CandidateRecord';
-    description: 'A person seeking employment placement coordination, stored as a coordination record only — never screened, rejected, or hired by this practice.';
-    displayName: 'Candidate Record';
+    objectSet: Isco3333CrosswalkEdge.ObjectSet;
+    props: Isco3333CrosswalkEdge.Props;
+    linksType: Isco3333CrosswalkEdge.Links;
+    strictProps: Isco3333CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3333CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3333 concepts to external registries.';
+    displayName: 'ISCO-3333 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface CandidateRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matchProposals: $ObjectMetadata.Link<MatchProposal, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3333ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentGranted'
+       *   display name: 'CanonicalTargetId'
        */
-      consentGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface CandidateRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface CandidateRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'MappingRelation'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PreferredSector'
+       *   display name: 'OntologyVerificationState'
        */
-      preferredSector: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReadinessScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      readinessScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Shimei'
+       *   display name: 'TargetConceptCode'
        */
-      shimei: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface CandidateRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CandidateRecord';
+    rid: 'ri.Isco3333CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CandidateRecord = {
+export const Isco3333CrosswalkEdge = {
   type: 'object',
-  apiName: 'CandidateRecord',
+  apiName: 'Isco3333CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CandidateRecord',
+    rid: 'ri.Isco3333CrosswalkEdge',
   },
-} satisfies CandidateRecord & { internalDoNotUseMetadata: { rid: string } } as CandidateRecord;
+} satisfies Isco3333CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3333CrosswalkEdge;

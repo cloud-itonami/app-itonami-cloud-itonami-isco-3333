@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3333" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-333-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.placementopsisco3333" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3333" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3333" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Employment Placement Coordination Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for an independent employment placement coordination practice managing candidate intake, employer records, match proposals, and governor-approved placement decisions under ISCO-08 co" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/placement-ops-isco-3333-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3333 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3333: cloud-itonami-isco-3333" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3333ToRepositoryAnchor",
+    "fromObject": "Isco3333SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3333ToCanonicalParent",
+    "fromObject": "Isco3333SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3333-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CandidateRecord": "entityId",
-  "EmployerRecord": "entityId",
-  "MatchProposal": "entityId",
-  "PlacementDecision": "entityId",
-  "GovernorPolicy": "entityId",
-  "AuditLedgerEntry": "entityId"
+  "Isco3333SchemeEntry": "schemeEntryId",
+  "Isco3333ConceptNode": "conceptNodeId",
+  "Isco3333CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3333Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "intake-candidate-record": {
-    "objectType": "CandidateRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3333SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "register-employer-record": {
-    "objectType": "EmployerRecord",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco3333ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "generate-match-proposal": {
-    "objectType": "MatchProposal",
-    "primaryKey": "entityId"
-  },
-  "governor-review-decision": {
-    "objectType": "PlacementDecision",
-    "primaryKey": "entityId"
-  },
-  "commit-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3333CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
