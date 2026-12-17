@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MatchProposal } from './MatchProposal.js';
+import type { Isco3333SchemeEntry } from './Isco3333SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EmployerRecord {
+export namespace Isco3333Receipt {
   export type PropertyKeys =
-    | 'activePositionCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iscoCode'
-    | 'registrationTimestamp'
-    | 'shimei'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verified';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly matchProposals: MatchProposal.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3333SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivePositionCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activePositionCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace EmployerRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +70,39 @@ export namespace EmployerRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IscoCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iscoCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Shimei'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shimei: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace EmployerRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Verified'
+     *   display name: 'VerifiedAt'
      */
-    readonly verified: $PropType['boolean'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EmployerRecord, EmployerRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3333Receipt, Isco3333Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EmployerRecord.Props = keyof EmployerRecord.Props,
-  > = $Osdk.Instance<EmployerRecord, OPTIONS, K>;
+    K extends keyof Isco3333Receipt.Props = keyof Isco3333Receipt.Props,
+  > = $Osdk.Instance<Isco3333Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EmployerRecord.Props = keyof EmployerRecord.Props,
+    K extends keyof Isco3333Receipt.Props = keyof Isco3333Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EmployerRecord extends $ObjectTypeDefinition {
+export interface Isco3333Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EmployerRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3333Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EmployerRecord.ObjectSet;
-    props: EmployerRecord.Props;
-    linksType: EmployerRecord.Links;
-    strictProps: EmployerRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EmployerRecord';
-    description: 'An organization or entity seeking placement coordination for open positions.';
-    displayName: 'Employer Record';
+    objectSet: Isco3333Receipt.ObjectSet;
+    props: Isco3333Receipt.Props;
+    linksType: Isco3333Receipt.Links;
+    strictProps: Isco3333Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3333Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3333.';
+    displayName: 'ISCO-3333 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface EmployerRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matchProposals: $ObjectMetadata.Link<MatchProposal, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3333SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActivePositionCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activePositionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface EmployerRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +205,39 @@ export interface EmployerRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IscoCode'
+       *   display name: 'OntologyVerificationState'
        */
-      iscoCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationTimestamp'
+       *   display name: 'ReceiptId'
        */
-      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Shimei'
+       *   display name: 'RepositoryAnchorId'
        */
-      shimei: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface EmployerRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Verified'
+       *   display name: 'VerifiedAt'
        */
-      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EmployerRecord';
+    rid: 'ri.Isco3333Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EmployerRecord = {
+export const Isco3333Receipt = {
   type: 'object',
-  apiName: 'EmployerRecord',
+  apiName: 'Isco3333Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EmployerRecord',
+    rid: 'ri.Isco3333Receipt',
   },
-} satisfies EmployerRecord & { internalDoNotUseMetadata: { rid: string } } as EmployerRecord;
+} satisfies Isco3333Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3333Receipt;
