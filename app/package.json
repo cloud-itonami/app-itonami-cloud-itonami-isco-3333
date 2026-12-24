@@ -18,7 +18,7 @@
     "build:desktop": "itonami-app build && tauri build --no-bundle"
   },
   "devDependencies": {
-    "@itonami/series-app": "github:cloud-itonami/itonami-lib#9e68390e1e2ea4f79199256028e67bb2ddc20102",
+    "@itonami/series-app": "github:cloud-itonami/itonami-lib#d4281d54df11915d18cf3e1de88f3b410f37f655",
     "@tauri-apps/cli": "3.0.0-alpha.6"
   }
 }

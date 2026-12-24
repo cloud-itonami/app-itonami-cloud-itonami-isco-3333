@@ -5,4 +5,4 @@ on:
   workflow_dispatch: {}
 jobs:
   host:
-    uses: cloud-itonami/itonami-lib/.github/workflows/app-host.yml@9e68390e1e2ea4f79199256028e67bb2ddc20102
+    uses: cloud-itonami/itonami-lib/.github/workflows/app-host.yml@d4281d54df11915d18cf3e1de88f3b410f37f655
