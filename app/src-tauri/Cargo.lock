@@ -1515,7 +1515,7 @@ dependencies = [
 [[package]]
 name = "itonami-series-build"
 version = "0.1.0"
-source = "git+https://github.com/cloud-itonami/itonami-lib?rev=d96c90d47d194a3bff6fbd49d0ec027862fac895#d96c90d47d194a3bff6fbd49d0ec027862fac895"
+source = "git+https://github.com/cloud-itonami/itonami-lib?rev=9e68390e1e2ea4f79199256028e67bb2ddc20102#9e68390e1e2ea4f79199256028e67bb2ddc20102"
 dependencies = [
  "tauri-build",
 ]
@@ -1523,7 +1523,7 @@ dependencies = [
 [[package]]
 name = "itonami-series-host"
 version = "0.1.0"
-source = "git+https://github.com/cloud-itonami/itonami-lib?rev=d96c90d47d194a3bff6fbd49d0ec027862fac895#d96c90d47d194a3bff6fbd49d0ec027862fac895"
+source = "git+https://github.com/cloud-itonami/itonami-lib?rev=9e68390e1e2ea4f79199256028e67bb2ddc20102#9e68390e1e2ea4f79199256028e67bb2ddc20102"
 dependencies = [
  "serde_json",
  "tauri",
